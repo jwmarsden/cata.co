@@ -1,10 +1,16 @@
 ---
-title: Silhouette Projection (WIP)
+title: Silhouette Projection
 date: 2026-10-26
 updated:
-draft: true
 excerpt: Silhouette projection flattens the visible faces of a mesh onto a plane and merges them into the polygons that outline the geometry as seen from a view vector.
 author: jwm
+credits:
+  - name: jwm
+    role: architect, coder
+    url: /author/jwm
+  - name: Claude
+    role: coder
+    url: https://www.anthropic.com/claude
 tags: [explainer, 3d, 2d, graphics, mathematics, linear-algebra, geometry, projection, polygon-clipping, gis, three-js]
 ---
 

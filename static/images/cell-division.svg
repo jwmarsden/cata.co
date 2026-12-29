@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-labelledby="title">
+	<title id="title">A single cell splitting, then splitting again, from September to December</title>
+	<defs>
+		<radialGradient id="field" cx="0.5" cy="0.45" r="0.75">
+			<stop offset="0" stop-color="#2A5266"/>
+			<stop offset="1" stop-color="#132C3A"/>
+		</radialGradient>
+		<radialGradient id="cyto" cx="0.4" cy="0.35" r="0.7">
+			<stop offset="0" stop-color="#F7D9A8" stop-opacity="0.55"/>
+			<stop offset="1" stop-color="#F2A65A" stop-opacity="0.25"/>
+		</radialGradient>
+		<marker id="arrow" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto">
+			<path d="M0 0 L6 3 L0 6 Z" fill="#E8F4F8" opacity="0.5"/>
+		</marker>
+	</defs>
+
+	<!-- the microscope field, with drifting specks -->
+	<rect width="320" height="200" fill="url(#field)"/>
+	<g fill="#E8F4F8">
+		<circle cx="18" cy="30" r="1" opacity="0.25"/><circle cx="70" cy="160" r="0.8" opacity="0.2"/>
+		<circle cx="140" cy="24" r="1.2" opacity="0.2"/><circle cx="228" cy="38" r="0.8" opacity="0.25"/>
+		<circle cx="300" cy="172" r="1" opacity="0.2"/><circle cx="150" cy="150" r="0.7" opacity="0.2"/>
+		<circle cx="250" cy="160" r="0.9" opacity="0.15"/><circle cx="96" cy="44" r="0.7" opacity="0.2"/>
+	</g>
+
+	<!-- time runs left to right -->
+	<g stroke="#E8F4F8" stroke-width="1" fill="none" opacity="0.6" marker-end="url(#arrow)">
+		<path d="M64 96 H82"/>
+		<path d="M138 96 H156"/>
+		<path d="M206 96 H224"/>
+	</g>
+
+	<g stroke="#F2A65A" stroke-width="1.6" fill="url(#cyto)">
+		<!-- September: one cell -->
+		<circle cx="38" cy="96" r="20"/>
+
+		<!-- October: pinching in two (circles r 16, 9 either side of centre) -->
+		<path d="M111 82.8 A16 16 0 1 0 111 109.2 A16 16 0 1 0 111 82.8 Z"/>
+
+		<!-- November: two cells -->
+		<circle cx="182" cy="76" r="15"/>
+		<circle cx="182" cy="116" r="15"/>
+
+		<!-- December: both splitting again (circles r 12, 7 either side) -->
+		<path d="M268 66.3 A12 12 0 1 0 268 85.7 A12 12 0 1 0 268 66.3 Z"/>
+		<path d="M268 106.3 A12 12 0 1 0 268 125.7 A12 12 0 1 0 268 106.3 Z"/>
+	</g>
+
+	<!-- the furrow where each cell is pinching -->
+	<g stroke="#F2A65A" stroke-width="0.8" stroke-dasharray="2 2" opacity="0.6">
+		<path d="M111 84 V108"/>
+		<path d="M268 68 V84"/><path d="M268 108 V124"/>
+	</g>
+
+	<!-- nuclei -->
+	<g fill="#C9762E" stroke="#F7D9A8" stroke-width="0.6">
+		<circle cx="38" cy="96" r="7"/>
+		<circle cx="101" cy="96" r="5"/><circle cx="121" cy="96" r="5"/>
+		<circle cx="182" cy="76" r="5.5"/><circle cx="182" cy="116" r="5.5"/>
+		<circle cx="261" cy="76" r="3.6"/><circle cx="275" cy="76" r="3.6"/>
+		<circle cx="261" cy="116" r="3.6"/><circle cx="275" cy="116" r="3.6"/>
+	</g>
+
+	<!-- a few organelles -->
+	<g fill="#F7D9A8" opacity="0.7">
+		<circle cx="28" cy="86" r="1.2"/><circle cx="47" cy="106" r="1.4"/><circle cx="46" cy="84" r="1"/>
+		<circle cx="97" cy="104" r="1.1"/><circle cx="126" cy="88" r="1.2"/>
+		<circle cx="176" cy="68" r="1"/><circle cx="189" cy="122" r="1.1"/>
+		<circle cx="256" cy="70" r="0.9"/><circle cx="280" cy="122" r="0.9"/>
+	</g>
+
+	<!-- months -->
+	<g fill="#E8F4F8" opacity="0.75" font-family="DM Sans, system-ui, sans-serif" font-size="11" text-anchor="middle">
+		<text x="38" y="168">Sep</text>
+		<text x="111" y="168">Oct</text>
+		<text x="182" y="168">Nov</text>
+		<text x="268" y="168">Dec</text>
+	</g>
+</svg>

@@ -37,11 +37,11 @@
 			<div class="card bg-mist border border-mist-dark border-l-4 border-l-amber">
 				<div class="card-body p-5">
 					<div class="badge bg-amber text-ocean border-none mb-2">Featured Article</div>
-					<h3 class="card-title text-ocean">Occlusion Culling</h3>
-					<p class="text-text-muted">Learn about the process of occlusion culling in computer graphics.</p>
-					<img src="/api/media/b845bef0-afc3-48b5-b9e1-a7ca8b37ca68/view" alt="Occlusion Cull" width="200" class="feature border-l-amber"/>
+					<h3 class="card-title text-ocean">Silhouette Projection</h3>
+					<p class="text-text-muted">Learn how silhouette projection flattens the visible faces of a mesh into the polygons that outline it.</p>
+					<img src="/images/silhouette-projection.png" alt="A teapot projected down its view vector onto its silhouette" width="200" class="feature border-l-amber"/>
 					<div class="card-actions mt-2">
-						<a href="articles/graphics/occlusion-culling">Read more →</a>
+						<a href="/articles/graphics/model-silhouette-projection">Read more →</a>
 					</div>
 				</div>
 			</div>
@@ -49,11 +49,11 @@
 			<div class="card bg-mist border border-mist-dark">
 				<div class="card-body p-5">
 					<div class="badge bg-ocean text-mist border-none mb-2">Latest Post</div>
-					<h3 class="card-title text-ocean">Posting</h3>
-					<p class="text-text-muted"><span class="logo">CaTa</span>.co has ground to a halt. What else is going on?</p>
-					<img src="/images/train-crash.svg" alt="A train running off the broken end of its track" width="200" class="feature"/>
+					<h3 class="card-title text-ocean">December Update</h3>
+					<p class="text-text-muted">What has been going on at <span class="logo">CaTa</span>.co this December.</p>
+					<img src="/images/cell-division.svg" alt="A single cell splitting, then splitting again, from September to December" width="200" class="feature"/>
 					<div class="card-actions mt-2">
-						<a href="/posts/202610/salvage-story">Read more →</a>
+						<a href="/posts/202612/december-update">Read more →</a>
 					</div>
 				</div>
 			</div>

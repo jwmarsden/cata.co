@@ -27,6 +27,14 @@ export async function load({ params }) {
 		date: data.date ? new Date(data.date).toISOString() : null,
 		excerpt: data.excerpt ?? '',
 		author: data.author ?? 'Unknown',
+		// optional `credits: [{ name, role, url }]`; shown in place of the author when present
+		credits: (Array.isArray(data.credits) ? data.credits : [])
+			.filter((c: unknown) => c && typeof c === 'object' && 'name' in c)
+			.map((c: { name: unknown; role?: unknown; url?: unknown }) => ({
+				name: String(c.name),
+				role: c.role ? String(c.role) : '',
+				url: c.url ? String(c.url) : null,
+			})),
 		tags: data.tags ?? [],
 		toc,
 		html,

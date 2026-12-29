@@ -91,9 +91,17 @@
 				{data.date ? new Date(data.date).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : 'Unknown date'}
 			</span>
 			<span class="text-mist-dark">·</span>
-			<span class="flex items-center gap-1">
+			<span class="flex items-center gap-1 flex-wrap">
 				<User size={14} />
-				<a href="/author/{data.author}" class="no-underline hover:text-amber">{data.author}</a>
+				{#if data.credits.length > 0}
+					<span>
+						{#each data.credits as credit, i}
+							{#if i > 0}{i === data.credits.length - 1 ? ' and ' : ', '}{/if}{#if credit.url}<a href={credit.url} class="no-underline hover:text-amber">{credit.name}</a>{:else}{credit.name}{/if}{#if credit.role}{' '}<em class="italic">({credit.role})</em>{/if}
+						{/each}
+					</span>
+				{:else}
+					<a href="/author/{data.author}" class="no-underline hover:text-amber">{data.author}</a>
+				{/if}
 			</span>
 			{#if data.tags.length > 0}
 				<span class="text-mist-dark">·</span>
