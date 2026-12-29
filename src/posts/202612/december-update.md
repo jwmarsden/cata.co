@@ -18,7 +18,7 @@ The year has got away from me. It is the end of December already. Two things are
 
 When I was at university, one of the first year subjects was titled "The Online Society" and it orbited around an instance of [LambdaMOO](https://en.wikipedia.org/wiki/LambdaMOO) called HippoCampus (Hippo). A [MOO](https://en.wikipedia.org/wiki/MOO) is one of the old text-based virtual worlds where everything, including the world itself, is programmed from the inside. In 2000, Hippo had been running for many years and it was a central social node for all students doing computer science or software engineering. This enabled the newbies to network with the 4th years and even the graduates who still connected and it ensured another 100 players were added to the network each year. Sadly, time moves on and the academic staff responsible for the programming had no idea how important this kind of social networking was (even though [Facebook](https://en.wikipedia.org/wiki/Facebook) was already taking off) and basically threw it in the bin in 2005 or 2006. 
 
-I had not really looked at LambdaMOO or this infrastructure for 20 years. 
+I had not really looked at [LambdaMOO](/moo?world=Lambda&login=co%20guest) or this infrastructure for 20 years. 
 
 [Moocat](/moo?world=MooCaTa&login=co%20guest) is a new, modern client for MOOs. It started as a way to stop editing MOO code one line at a time and grew from there. It runs here on [cata.co](/moo?world=MooCaTa&login=co%20guest) and as a desktop app built with [tinyjs](https://tinyjs.app/), and the code is on GitHub at [jwmarsden/moocat](https://github.com/jwmarsden/moocat).
 
@@ -28,7 +28,7 @@ Features include:
 1. **Objects and properties.** Object numbers in the output become links. Clicking one opens the object in its own tab, with its parents, properties and verbs. Properties open in an editor that knows their type and only saves if nobody changed the value in the meantime.
 1. **Sessions.** Several MOOs, or the same one twice, can be open at once in tabs, and a dropped connection can be picked straight back up.
 1. **Colour.** ANSI colours, bold, italic, strikethrough and even the bell.
-1. **SMud graphics.** On worlds that send pictures, each one opens in its own window, so the old puzzles and games on Rupert (`rupert.twyst.org`, port 9040) play again.
+1. **SMud graphics.** On worlds that send pictures, each one opens in its own window, so the old puzzles and games on [Rupert](/moo?world=Rupert&login=co%20guest) (`rupert.twyst.org`, port 9040) play again.
 
 MooCaTa is an instance of [ToastStunt](https://github.com/lisdude/toaststunt) running in my infrastructure that I am using as a connectable MOO. It is built from my [ToastStunt Docker images](https://github.com/jwmarsden/ToastStunt-Server-Docker), and you can [connect to it as a guest](/moo?world=MooCaTa&login=co%20guest) from Moocat, or with any MOO client at `moo.cata.co`, port 19512 (TLS).
 
