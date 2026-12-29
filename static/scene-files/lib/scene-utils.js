@@ -266,6 +266,10 @@ export function makeUIContainer() {
 	const ui = document.createElement('div');
 	ui.style.cssText = `
 		position: absolute; top: 12px; left: 12px;
+		/* wrap before the 32px fullscreen toggle at top-right: 12px left, then
+		   12px + 32px + 12px on the right; max-width, not right, so the empty
+		   part of a short toolbar doesn't block dragging the scene */
+		max-width: calc(100% - 68px);
 		display: flex; align-items: center; gap: 10px;
 		z-index: 10; flex-wrap: wrap;
 		font-family: 'DM Sans', sans-serif;
