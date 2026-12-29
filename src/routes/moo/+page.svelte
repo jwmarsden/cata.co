@@ -67,7 +67,8 @@
 			// the relay connects by name; host and port are only shown
 			worlds: data.worlds.map((w) => ({ ...w, tls: false, login: w.name === link.world ? link.login : '' })),
 			open,
-			hint: 'Log in with: connect <name> <password>',
+			// not when the link logs in for them
+			hint: link.login ? '' : 'Log in with: connect <name> <password>',
 			// the site's colours first; the desktop app's dark ones to pick
 			themes: ['cata', 'tokyo-night'],
 		});

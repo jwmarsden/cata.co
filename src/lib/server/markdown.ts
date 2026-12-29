@@ -5,6 +5,7 @@ import markedKatex from 'marked-katex-extension';
 import { createHighlighter } from 'shiki';
 import { registerImageEmbed } from '$lib/server/markdown/imageEmbed';
 import { registerKatexPunctuationFix } from '$lib/server/markdown/katexPunctuationFix';
+import { registerMooLinks } from '$lib/server/markdown/mooLinks';
 
 const highlighter = await createHighlighter({
 	themes: ['github-light'],
@@ -22,6 +23,7 @@ marked.use(markedShiki({
 }));
 marked.use(markedKatex({ throwOnError: false }));
 registerKatexPunctuationFix(marked);
+registerMooLinks(marked);
 marked.use({
 	renderer: {
 		image({ href, title, text }) {
