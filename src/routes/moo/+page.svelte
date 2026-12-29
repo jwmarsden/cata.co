@@ -27,13 +27,45 @@
 		return ws;
 	}
 
+	// /moo?world=MooCaTa&login=co%20guest picks a world, connects, and sends the
+	// login line once connected (and again on a reconnect). The same values after
+	// a # work too, and stay out of the server's logs: better for a password.
+	function linkParams() {
+		const q = new URLSearchParams(location.search);
+		const h = new URLSearchParams(location.hash.slice(1));
+		const get = (k: string) => (h.get(k) ?? q.get(k) ?? '').trim();
+		const name = get('world').toLowerCase();
+		const world = data.worlds.find((w: { name: string }) => w.name.toLowerCase() === name)?.name ?? null;
+		const login = get('login').replace(/[\r\n]+/g, ' ');
+		if (q.has('world') || q.has('login') || h.has('world') || h.has('login')) {
+			// out of the address bar and this history entry, now they're read
+			history.replaceState(history.state, '', location.pathname);
+		}
+		return { world, login: world ? login : '' };
+	}
+
+	// app.js fills the world list once it has started: then pick and Connect
+	async function connectTo(name: string) {
+		for (let i = 0; i < 100; i++) {
+			const sel = root?.querySelector<HTMLSelectElement>('#world');
+			const opt = sel && [...sel.options].find((o) => o.textContent === name);
+			if (sel && opt) {
+				sel.value = opt.value;
+				root?.querySelector<HTMLButtonElement>('#connect')?.click();
+				return;
+			}
+			await new Promise((r) => setTimeout(r, 50));
+		}
+	}
+
 	onMount(async () => {
 		if (!root) return;
+		const link = linkParams();
 		const { startWeb } = await import('$lib/moocat/web/web.js');
 		await startWeb({
 			root,
 			// the relay connects by name; host and port are only shown
-			worlds: data.worlds.map((w) => ({ ...w, tls: false, login: '' })),
+			worlds: data.worlds.map((w) => ({ ...w, tls: false, login: w.name === link.world ? link.login : '' })),
 			open,
 			hint: 'Log in with: connect <name> <password>',
 			// the site's colours first; the desktop app's dark ones to pick
@@ -49,6 +81,7 @@
 		home.rel = 'noopener';
 		root.querySelector('header')?.prepend(home);
 		cube = mount(LogoCube, { target: home });
+		if (link.world) connectTo(link.world);
 	});
 	onDestroy(() => cube && unmount(cube));
 </script>

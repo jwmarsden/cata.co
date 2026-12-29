@@ -20,7 +20,7 @@ When I was at university, one of the first year subjects was titled "The Online 
 
 I had not really looked at LambdaMOO or this infrastructure for 20 years. 
 
-[Moocat](/moo) is a new, modern client for MOOs. It started as a way to stop editing MOO code one line at a time and grew from there. It runs here on [cata.co](/moo) and as a desktop app built with [tinyjs](https://tinyjs.app/), and the code is on GitHub at [jwmarsden/moocat](https://github.com/jwmarsden/moocat).
+[Moocat](/moo?world=MooCaTa&login=co%20guest) is a new, modern client for MOOs. It started as a way to stop editing MOO code one line at a time and grew from there. It runs here on [cata.co](/moo?world=MooCaTa&login=co%20guest) and as a desktop app built with [tinyjs](https://tinyjs.app/), and the code is on GitHub at [jwmarsden/moocat](https://github.com/jwmarsden/moocat).
 
 Features include:
 
@@ -30,7 +30,7 @@ Features include:
 1. **Colour.** ANSI colours, bold, italic, strikethrough and even the bell.
 1. **SMud graphics.** On worlds that send pictures, each one opens in its own window, so the old puzzles and games on Rupert (`rupert.twyst.org`, port 9040) play again.
 
-MooCaTa is an instance of [ToastStunt](https://github.com/lisdude/toaststunt) running in my infrastructure that I am using as a connectable MOO. It is built from my [ToastStunt Docker images](https://github.com/jwmarsden/ToastStunt-Server-Docker), and you can connect to it from [Moocat](/moo) by picking MooCaTa, or with any MOO client at `moo.cata.co`, port 19512 (TLS).
+MooCaTa is an instance of [ToastStunt](https://github.com/lisdude/toaststunt) running in my infrastructure that I am using as a connectable MOO. It is built from my [ToastStunt Docker images](https://github.com/jwmarsden/ToastStunt-Server-Docker), and you can [connect to it as a guest](/moo?world=MooCaTa&login=co%20guest) from Moocat, or with any MOO client at `moo.cata.co`, port 19512 (TLS).
 
 ## Silhouette Projection
 
